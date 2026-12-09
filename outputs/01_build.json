@@ -1,0 +1,149 @@
+{
+ "mode": "in-place refresh from shipped features.csv",
+ "qc": {
+  "n_rows": 287,
+  "lang_groupmean_order_ok": true,
+  "att_num_typ_gt_atyp_all": true,
+  "label_mmhc2_counts": {
+   "TYP": 257,
+   "ATYP": 30
+  },
+  "label_mmhc3_counts": {
+   "TYP_MILD": 132,
+   "TYP_STRONG": 125,
+   "ATYP": 30
+  },
+  "sign_consistency_by_group": {
+   "ATYP": {
+    "mean_sign_consistency": 0.8277777777777777,
+    "mean_frac_leftward": 0.1833333333333333
+   },
+   "TYP": {
+    "mean_sign_consistency": 0.9734111543450066,
+    "mean_frac_leftward": 0.9734111543450066
+   }
+  },
+  "sign_consistency_bounds_ok": true,
+  "missing": {
+   "ATT_PF": 3,
+   "ATT_PM": 3,
+   "ATT_SM": 3,
+   "ATT_TF": 3,
+   "ATT_VI": 3,
+   "NUM_CALC_FIP": 37,
+   "NUM_CALC_VM": 37,
+   "NUM_CALC_SC": 37,
+   "NUM_COMP_FIP": 37,
+   "NUM_COMP_HMR": 37,
+   "NUM_COMP_MP": 37,
+   "ATT_PF_STR": 3,
+   "ATT_PM_STR": 3,
+   "ATT_SM_STR": 3,
+   "ATT_TF_STR": 3,
+   "ATT_VI_STR": 3,
+   "ATT_PF_SUM": 3,
+   "ATT_PM_SUM": 3,
+   "ATT_SM_SUM": 3,
+   "ATT_TF_SUM": 3,
+   "ATT_VI_SUM": 3,
+   "IHHIC_ATT_PF": 3,
+   "IHHIC_ATT_PM": 3,
+   "IHHIC_ATT_SM": 3,
+   "IHHIC_ATT_TF": 3,
+   "IHHIC_ATT_VI": 3,
+   "SEX": 1,
+   "COG_SPA": 3,
+   "COG_PHONO": 3,
+   "COG_MEM": 3,
+   "COG_VERB": 3,
+   "COG_RAVEN": 2,
+   "COG_MAZE": 1,
+   "DER_att_commit": 3,
+   "DER_num_commit": 37
+  },
+  "n_complete_lang": 287,
+  "n_complete_all_asym": 247,
+  "age_range": [
+   18.09,
+   57.22
+  ],
+  "n_female": 140
+ },
+ "codebook_groups": {
+  "LANG": [
+   "LANG_SENTCORE_LISN",
+   "LANG_SENTCORE_PROD",
+   "LANG_SENTCORE_READ",
+   "LANG_SENTHUBS_LISN",
+   "LANG_SENTHUBS_PROD",
+   "LANG_SENTHUBS_READ"
+  ],
+  "ATT": [
+   "ATT_PF",
+   "ATT_PM",
+   "ATT_SM",
+   "ATT_TF",
+   "ATT_VI"
+  ],
+  "NUM": [
+   "NUM_CALC_FIP",
+   "NUM_CALC_SC",
+   "NUM_CALC_VM",
+   "NUM_COMP_FIP",
+   "NUM_COMP_HMR",
+   "NUM_COMP_MP"
+  ],
+  "STR": [
+   "ATT_PF_STR",
+   "ATT_PM_STR",
+   "ATT_SM_STR",
+   "ATT_TF_STR",
+   "ATT_VI_STR",
+   "NUM_CALC_FIP_STR",
+   "NUM_CALC_SC_STR",
+   "NUM_CALC_VM_STR",
+   "NUM_COMP_FIP_STR",
+   "NUM_COMP_HMR_STR",
+   "NUM_COMP_MP_STR"
+  ],
+  "SUM": [
+   "ATT_PF_SUM",
+   "ATT_PM_SUM",
+   "ATT_SM_SUM",
+   "ATT_TF_SUM",
+   "ATT_VI_SUM",
+   "NUM_CALC_FIP_SUM",
+   "NUM_CALC_SC_SUM",
+   "NUM_CALC_VM_SUM",
+   "NUM_COMP_FIP_SUM",
+   "NUM_COMP_HMR_SUM",
+   "NUM_COMP_MP_SUM"
+  ],
+  "COG": [
+   "COG_CORSI",
+   "COG_GEN",
+   "COG_LSTE",
+   "COG_MAZE",
+   "COG_MEM",
+   "COG_MRT",
+   "COG_PHONO",
+   "COG_PSM",
+   "COG_RAVEN",
+   "COG_REY",
+   "COG_RHYM",
+   "COG_RSTE",
+   "COG_SPA",
+   "COG_VERB",
+   "COG_VOC"
+  ],
+  "LABELS": [
+   "LABEL_MMHC3",
+   "LABEL_MMHC2",
+   "LABEL_GMM",
+   "LABEL_DISSOC",
+   "LABEL_LATBIN25",
+   "LABEL_SVM_L",
+   "LABEL_SVM_R"
+  ]
+ }
+}

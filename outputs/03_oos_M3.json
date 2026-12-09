@@ -1,0 +1,8 @@
+{
+ "model": "M3",
+ "test_mean_abs_z": 0.8859743843626946,
+ "test_max_abs_z": 2.3815707060594704,
+ "test_n_below2": 17,
+ "test_standardized_distance": 1.391952088446141,
+ "train_best_fit_distance": 1.5603636735639674
+}

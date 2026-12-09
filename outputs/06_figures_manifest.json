@@ -1,0 +1,109 @@
+{
+ "fig1_factorization": [
+  {
+   "axis": 0,
+   "n_artists": 1,
+   "extent_nonzero": true
+  },
+  {
+   "axis": 1,
+   "n_artists": 1,
+   "extent_nonzero": true
+  },
+  {
+   "axis": 2,
+   "n_artists": 34,
+   "extent_nonzero": true
+  }
+ ],
+ "fig2_landscape": [
+  {
+   "axis": 0,
+   "n_artists": 3,
+   "extent_nonzero": true
+  },
+  {
+   "axis": 1,
+   "n_artists": 16,
+   "extent_nonzero": true
+  },
+  {
+   "axis": 2,
+   "n_artists": 10,
+   "extent_nonzero": true
+  },
+  {
+   "axis": 3,
+   "n_artists": 2,
+   "extent_nonzero": true
+  },
+  {
+   "axis": 4,
+   "n_artists": 1,
+   "extent_nonzero": true
+  }
+ ],
+ "fig3_modelcomparison": [
+  {
+   "axis": 0,
+   "n_artists": 21,
+   "extent_nonzero": true
+  },
+  {
+   "axis": 1,
+   "n_artists": 41,
+   "extent_nonzero": true
+  },
+  {
+   "axis": 2,
+   "n_artists": 39,
+   "extent_nonzero": true
+  }
+ ],
+ "fig4_individual": [
+  {
+   "axis": 0,
+   "n_artists": 16,
+   "extent_nonzero": true
+  },
+  {
+   "axis": 1,
+   "n_artists": 16,
+   "extent_nonzero": true
+  },
+  {
+   "axis": 2,
+   "n_artists": 1,
+   "extent_nonzero": true
+  }
+ ],
+ "fig5_clinical": [
+  {
+   "axis": 0,
+   "n_artists": 4,
+   "extent_nonzero": true
+  },
+  {
+   "axis": 1,
+   "n_artists": 36,
+   "extent_nonzero": true
+  },
+  {
+   "axis": 2,
+   "n_artists": 3,
+   "extent_nonzero": true
+  }
+ ],
+ "fig6_schematic": [
+  {
+   "axis": 0,
+   "n_artists": 3,
+   "extent_nonzero": true
+  },
+  {
+   "axis": 1,
+   "n_artists": 3,
+   "extent_nonzero": true
+  }
+ ]
+}

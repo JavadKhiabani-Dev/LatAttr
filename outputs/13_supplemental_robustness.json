@@ -1,0 +1,64 @@
+{
+  "seed": 20260416,
+  "id_audit": {
+    "n_rows": 287,
+    "n_unique_id": 287,
+    "n_unique_id_2020": 287,
+    "one_to_one_unique": true
+  },
+  "loto_sign_agreement": {
+    "composite_rightward_n": 29,
+    "composite_rightward_loto_mean": 0.8046,
+    "composite_leftward_loto_mean": 0.9722,
+    "atyp_loto_mean": 0.8167,
+    "typ_loto_mean": 0.9715,
+    "pure_noise_null_mean": 0.5008,
+    "pure_noise_null_95_hi": 0.5862,
+    "p_vs_pure_noise_null": 0.0004997501249375312
+  },
+  "delta_U_null_models": {
+    "n_complete_cases": 247,
+    "n_atyp_complete_cases": 25,
+    "observed_delta_U": 1.7515,
+    "observed_cohen_d": 2.2172,
+    "random_subgroup_null_delta_U_mean": -0.0015,
+    "random_subgroup_null_delta_U_95_hi": 0.3393,
+    "unimodal_gaussian_tail_delta_U_mean": 0.9231,
+    "unimodal_gaussian_tail_delta_U_95_ci": [
+      0.5797,
+      1.2857
+    ],
+    "unimodal_gaussian_tail_cohen_d_mean": 1.3564,
+    "p_obs_gt_gaussian_tail": 0.0004997501249375312
+  },
+  "spearman_checks": {
+    "lang_commit_vs_att_commit": {
+      "n": 284,
+      "pearson_r": 0.1492,
+      "pearson_p": 0.011809204773928682,
+      "spearman_rho": 0.1739,
+      "spearman_p": 0.0032842782712619732
+    },
+    "lang_commit_vs_num_commit": {
+      "n": 250,
+      "pearson_r": 0.1461,
+      "pearson_p": 0.020815338455075855,
+      "spearman_rho": 0.1405,
+      "spearman_p": 0.026272064271842602
+    },
+    "att_commit_vs_num_commit": {
+      "n": 247,
+      "pearson_r": 0.5136,
+      "pearson_p": 4.984102437503171e-18,
+      "spearman_rho": 0.4742,
+      "spearman_p": 2.9894557019595343e-15
+    },
+    "within_typ_dir_vs_att_commit": {
+      "n": 254,
+      "pearson_r": 0.1212,
+      "pearson_p": 0.05374970976135288,
+      "spearman_rho": 0.1186,
+      "spearman_p": 0.059006991947994365
+    }
+  }
+}

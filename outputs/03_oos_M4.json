@@ -1,0 +1,8 @@
+{
+ "model": "M4",
+ "test_mean_abs_z": 0.9910037880759571,
+ "test_max_abs_z": 3.3642950952738007,
+ "test_n_below2": 17,
+ "test_standardized_distance": 1.7684744239508698,
+ "train_best_fit_distance": 1.545511629838288
+}

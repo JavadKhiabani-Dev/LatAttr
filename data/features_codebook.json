@@ -1,0 +1,108 @@
+{
+ "sources": {
+  "features_csv": {
+   "path": "data/features.csv",
+   "sha256": "68c87e00afbcf71e6c3d509b2ea8fb0ff49a06391ed7b6f1c657abe45e9611e5",
+   "citations": [
+    "Mazoyer et al. 2016, NeuroImage 124:1225-1231",
+    "Labache et al. 2020, eLife 9:e58722",
+    "Labache, Hesling & Zago 2025, BioRxiv 2025.11.23.690045"
+   ]
+  },
+  "note": "Harmonized feature table derived from public BIL&GIN 2020 and 2025 releases; derived columns verified in place from shipped item columns."
+ },
+ "conventions": {
+  "LANG_*": "positive = leftward canonical language dominance (empirically verified vs MMHC/GMM labels)",
+  "ATT_*_ASYM/NUM_*_ASYM": "positive = toward the network's atlas-canonical hemisphere (atlas: ALANs 2024, LUCA 2025); 0 = bilateral; negative = reversed",
+  "GM_ASYM/WM_ASYM/DC_ASYM_LANG": "left minus right (as documented in 2020 ReadMe)",
+  "IHHIC_*": "interhemispheric homotopic intrinsic connectivity (Fisher-z for IHHIC_LANG)",
+  "EHI": "Edinburgh laterality score -100..+100 (+ right-handed)",
+  "ITV": "intracranial volume in mm^3 (raw; divide by 1000 for cm^3)"
+ },
+ "groups": {
+  "LANG": [
+   "LANG_SENTCORE_LISN",
+   "LANG_SENTCORE_PROD",
+   "LANG_SENTCORE_READ",
+   "LANG_SENTHUBS_LISN",
+   "LANG_SENTHUBS_PROD",
+   "LANG_SENTHUBS_READ"
+  ],
+  "ATT": [
+   "ATT_PF",
+   "ATT_PM",
+   "ATT_SM",
+   "ATT_TF",
+   "ATT_VI"
+  ],
+  "NUM": [
+   "NUM_CALC_FIP",
+   "NUM_CALC_SC",
+   "NUM_CALC_VM",
+   "NUM_COMP_FIP",
+   "NUM_COMP_HMR",
+   "NUM_COMP_MP"
+  ],
+  "STR": [
+   "ATT_PF_STR",
+   "ATT_PM_STR",
+   "ATT_SM_STR",
+   "ATT_TF_STR",
+   "ATT_VI_STR",
+   "NUM_CALC_FIP_STR",
+   "NUM_CALC_SC_STR",
+   "NUM_CALC_VM_STR",
+   "NUM_COMP_FIP_STR",
+   "NUM_COMP_HMR_STR",
+   "NUM_COMP_MP_STR"
+  ],
+  "SUM": [
+   "ATT_PF_SUM",
+   "ATT_PM_SUM",
+   "ATT_SM_SUM",
+   "ATT_TF_SUM",
+   "ATT_VI_SUM",
+   "NUM_CALC_FIP_SUM",
+   "NUM_CALC_SC_SUM",
+   "NUM_CALC_VM_SUM",
+   "NUM_COMP_FIP_SUM",
+   "NUM_COMP_HMR_SUM",
+   "NUM_COMP_MP_SUM"
+  ],
+  "COG": [
+   "COG_CORSI",
+   "COG_GEN",
+   "COG_LSTE",
+   "COG_MAZE",
+   "COG_MEM",
+   "COG_MRT",
+   "COG_PHONO",
+   "COG_PSM",
+   "COG_RAVEN",
+   "COG_REY",
+   "COG_RHYM",
+   "COG_RSTE",
+   "COG_SPA",
+   "COG_VERB",
+   "COG_VOC"
+  ],
+  "LABELS": [
+   "LABEL_MMHC3",
+   "LABEL_MMHC2",
+   "LABEL_GMM",
+   "LABEL_DISSOC",
+   "LABEL_LATBIN25",
+   "LABEL_SVM_L",
+   "LABEL_SVM_R"
+  ]
+ },
+ "derived": {
+  "DER_lang_direction": "mean of the 6 language asymmetries (+ = leftward)",
+  "DER_lang_commit": "|DER_lang_direction|",
+  "DER_att_commit": "mean of the 5 attention canonical-oriented asymmetries",
+  "DER_num_commit": "mean of the 6 numerical canonical-oriented asymmetries",
+  "DER_commit_general": "mean of the three domain commitments",
+  "DER_lang_frac_leftward": "fraction of the 6 language task asymmetries that are leftward (positive)",
+  "DER_lang_sign_consistency": "fraction of the 6 language task asymmetries whose sign matches the sign of the participant's own composite DER_lang_direction (cross-task sign agreement; 1 = every task agrees with the composite)"
+ }
+}

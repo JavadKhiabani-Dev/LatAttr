@@ -1,0 +1,8 @@
+{
+ "model": "M2p",
+ "test_mean_abs_z": 1.0372534890282399,
+ "test_max_abs_z": 3.059237762388372,
+ "test_n_below2": 15,
+ "test_standardized_distance": 1.6287395376645546,
+ "train_best_fit_distance": 1.9986920857151507
+}

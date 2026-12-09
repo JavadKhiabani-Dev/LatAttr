@@ -1,0 +1,725 @@
+{
+ "prevalence": 0.10452961672473868,
+ "n": 287,
+ "n_pos": 30,
+ "feature_sets": {
+  "A_hand": [
+   "EHI",
+   "MP_left"
+  ],
+  "B_demo_struct": [
+   "EHI",
+   "MP_left",
+   "AGE",
+   "SEX_F",
+   "EDUC",
+   "GM_ASYM",
+   "WM_ASYM",
+   "CCVOL",
+   "ITV"
+  ],
+  "C_nl_tasks": [
+   "EHI",
+   "MP_left",
+   "AGE",
+   "SEX_F",
+   "EDUC",
+   "GM_ASYM",
+   "WM_ASYM",
+   "CCVOL",
+   "ITV",
+   "ATT_PF",
+   "ATT_PM",
+   "ATT_SM",
+   "ATT_TF",
+   "ATT_VI",
+   "NUM_CALC_FIP",
+   "NUM_CALC_VM",
+   "NUM_CALC_SC",
+   "NUM_COMP_FIP",
+   "NUM_COMP_HMR",
+   "NUM_COMP_MP"
+  ],
+  "D_attractor": [
+   "EHI",
+   "MP_left",
+   "AGE",
+   "SEX_F",
+   "EDUC",
+   "GM_ASYM",
+   "WM_ASYM",
+   "CCVOL",
+   "ITV",
+   "ATT_PF",
+   "ATT_PM",
+   "ATT_SM",
+   "ATT_TF",
+   "ATT_VI",
+   "NUM_CALC_FIP",
+   "NUM_CALC_VM",
+   "NUM_CALC_SC",
+   "NUM_COMP_FIP",
+   "NUM_COMP_HMR",
+   "NUM_COMP_MP",
+   "g_hat",
+   "b_hat",
+   "certainty",
+   "p_low"
+  ],
+  "D0_lang_raw": [
+   "lang_raw"
+  ]
+ },
+ "leakage_audit": "sets A/B/C asserted free of language-task, label-derived, and DER_* columns; D_attractor and D0_lang_raw are language-informed REFERENCE sets (disclosed; excluded from task-free claims)",
+ "results": {
+  "A_hand": {
+   "auc": 0.6520103761348899,
+   "auc_ci": [
+    0.5431760786512402,
+    0.7579078915608123
+   ],
+   "sens_at_90spec": 0.1,
+   "threshold_at_90spec": 0.21239764839740186,
+   "calibration_slope": 0.8601982543926068,
+   "calibration_intercept": -0.26446215662582934,
+   "brier": 0.08919925804813301,
+   "per_repeat": {
+    "auc": {
+     "mean": 0.6670038910505837,
+     "sd": 0.015818515159993093
+    },
+    "brier": {
+     "mean": 0.08969070668457284,
+     "sd": 0.0010641032333402042
+    },
+    "cal_slope": {
+     "mean": 0.79315913865402,
+     "sd": 0.10017171659329363
+    },
+    "sens90": {
+     "mean": 0.17333333333333334,
+     "sd": 0.04944132324730442
+    }
+   },
+   "n": 287,
+   "model_choices": {
+    "logit_l2_c1.0": 19,
+    "gb_depth1": 3,
+    "gb_depth2": 2,
+    "logit_l2_c0.1": 1
+   },
+   "miss_indicator_cols": [],
+   "n_pos": 30,
+   "oof_basis": "repeat-averaged out-of-fold probabilities (mean over 5 repeated 5-fold CVs)"
+  },
+  "B_demo_struct": {
+   "auc": 0.7753566796368353,
+   "auc_ci": [
+    0.6793064293337394,
+    0.8576046608159392
+   ],
+   "sens_at_90spec": 0.4,
+   "threshold_at_90spec": 0.16161873383692987,
+   "calibration_slope": 1.24438898150543,
+   "calibration_intercept": 0.5337678207715464,
+   "brier": 0.08563735894347481,
+   "per_repeat": {
+    "auc": {
+     "mean": 0.7206485084306096,
+     "sd": 0.06434835482438114
+    },
+    "brier": {
+     "mean": 0.08924812205591551,
+     "sd": 0.007175964135358195
+    },
+    "cal_slope": {
+     "mean": 0.8295677017332057,
+     "sd": 0.3601593840201773
+    },
+    "sens90": {
+     "mean": 0.32,
+     "sd": 0.11450376024878445
+    }
+   },
+   "n": 287,
+   "model_choices": {
+    "gb_depth1": 9,
+    "gb_depth2": 8,
+    "logit_l2_c0.01": 7,
+    "logit_l2_c1.0": 1
+   },
+   "miss_indicator_cols": [],
+   "n_pos": 30,
+   "oof_basis": "repeat-averaged out-of-fold probabilities (mean over 5 repeated 5-fold CVs)"
+  },
+  "C_nl_tasks": {
+   "auc": 0.8626459143968872,
+   "auc_ci": [
+    0.7843252756573368,
+    0.9308317554190388
+   ],
+   "sens_at_90spec": 0.5666666666666667,
+   "threshold_at_90spec": 0.16722432596672046,
+   "calibration_slope": 1.0785933170967206,
+   "calibration_intercept": 0.12459718920734711,
+   "brier": 0.06422364156084445,
+   "per_repeat": {
+    "auc": {
+     "mean": 0.8336964980544748,
+     "sd": 0.031608336832650505
+    },
+    "brier": {
+     "mean": 0.06919584145174014,
+     "sd": 0.0035987167615409155
+    },
+    "cal_slope": {
+     "mean": 0.8005552363315035,
+     "sd": 0.16801848682298848
+    },
+    "sens90": {
+     "mean": 0.5466666666666666,
+     "sd": 0.06912147117775906
+    }
+   },
+   "n": 287,
+   "model_choices": {
+    "logit_l2_c1.0": 9,
+    "logit_l2_c0.1": 9,
+    "logit_l2_c0.01": 3,
+    "gb_depth1": 3,
+    "gb_depth2": 1
+   },
+   "miss_indicator_cols": [
+    "ATT_PF",
+    "ATT_PM",
+    "ATT_SM",
+    "ATT_TF",
+    "ATT_VI",
+    "NUM_CALC_FIP",
+    "NUM_CALC_VM",
+    "NUM_CALC_SC",
+    "NUM_COMP_FIP",
+    "NUM_COMP_HMR",
+    "NUM_COMP_MP"
+   ],
+   "n_pos": 30,
+   "oof_basis": "repeat-averaged out-of-fold probabilities (mean over 5 repeated 5-fold CVs)"
+  },
+  "D_attractor": {
+   "auc": 0.9639429312581063,
+   "auc_ci": [
+    0.8938852960778023,
+    0.9979172920240137
+   ],
+   "sens_at_90spec": 0.9666666666666667,
+   "threshold_at_90spec": 0.08132512072939527,
+   "calibration_slope": 1.2638699229797457,
+   "calibration_intercept": 0.3213828013510067,
+   "brier": 0.022578881383894172,
+   "per_repeat": {
+    "auc": {
+     "mean": 0.96284046692607,
+     "sd": 0.012497718236465904
+    },
+    "brier": {
+     "mean": 0.02404001112065699,
+     "sd": 0.0020878751024974505
+    },
+    "cal_slope": {
+     "mean": 1.1640536227593652,
+     "sd": 0.13554502165530774
+    },
+    "sens90": {
+     "mean": 0.9399999999999998,
+     "sd": 0.04346134936801765
+    }
+   },
+   "n": 287,
+   "model_choices": {
+    "logit_l2_c0.1": 15,
+    "logit_l2_c1.0": 9,
+    "gb_depth1": 1
+   },
+   "miss_indicator_cols": [
+    "ATT_PF",
+    "ATT_PM",
+    "ATT_SM",
+    "ATT_TF",
+    "ATT_VI",
+    "NUM_CALC_FIP",
+    "NUM_CALC_VM",
+    "NUM_CALC_SC",
+    "NUM_COMP_FIP",
+    "NUM_COMP_HMR",
+    "NUM_COMP_MP",
+    "g_hat",
+    "b_hat",
+    "certainty",
+    "p_low"
+   ],
+   "n_pos": 30,
+   "oof_basis": "repeat-averaged out-of-fold probabilities (mean over 5 repeated 5-fold CVs)"
+  },
+  "D0_lang_raw": {
+   "auc": 0.9994811932555123,
+   "auc_ci": [
+    0.9979951884522855,
+    1.0
+   ],
+   "sens_at_90spec": 1.0,
+   "threshold_at_90spec": 0.051047288165311004,
+   "calibration_slope": 2.6296849297566904,
+   "calibration_intercept": 1.5590732242975338,
+   "brier": 0.00908065825011266,
+   "per_repeat": {
+    "auc": {
+     "mean": 0.9994811932555123,
+     "sd": 0.0
+    },
+    "brier": {
+     "mean": 0.009350276673224519,
+     "sd": 0.0007524896160998094
+    },
+    "cal_slope": {
+     "mean": 2.6676774280373836,
+     "sd": 0.08658803355225732
+    },
+    "sens90": {
+     "mean": 1.0,
+     "sd": 0.0
+    }
+   },
+   "n": 287,
+   "model_choices": {
+    "logit_l2_c1.0": 23,
+    "gb_depth2": 2
+   },
+   "miss_indicator_cols": [],
+   "n_pos": 30,
+   "oof_basis": "repeat-averaged out-of-fold probabilities (mean over 5 repeated 5-fold CVs)"
+  },
+  "E_taskfree": {
+   "auc": 0.8444876783398184,
+   "auc_ci": [
+    0.7510953924747028,
+    0.9255344345797529
+   ],
+   "sens_at_90spec": 0.6,
+   "threshold_at_90spec": 0.1907144139147577,
+   "brier": 0.06462689564988482,
+   "calibration_slope": 0.9496215273243468,
+   "calibration_intercept": -0.10187922714656066,
+   "per_repeat": {
+    "auc": {
+     "mean": 0.8280025940337226,
+     "sd": 0.025120072629067545
+    },
+    "brier": {
+     "mean": 0.06937940103737836,
+     "sd": 0.003837263353467052
+    },
+    "cal_slope": {
+     "mean": 0.724757476896049,
+     "sd": 0.12800860266354425
+    },
+    "sens90": {
+     "mean": 0.5733333333333333,
+     "sd": 0.07601169500660918
+    }
+   },
+   "n": 287,
+   "model_choices": {
+    "logit_l2_c1.0": 11,
+    "logit_l2_c0.1": 10,
+    "logit_l2_c0.01": 2,
+    "gb_depth1": 1,
+    "gb_depth2": 1
+   },
+   "miss_indicator_cols": [
+    "ATT_PF",
+    "ATT_PM",
+    "ATT_SM",
+    "ATT_TF",
+    "ATT_VI",
+    "NUM_CALC_FIP",
+    "NUM_CALC_VM",
+    "NUM_CALC_SC",
+    "NUM_COMP_FIP",
+    "NUM_COMP_HMR",
+    "NUM_COMP_MP",
+    "g_nl",
+    "p_nl",
+    "certainty_nl"
+   ],
+   "n_pos": 30,
+   "oof_basis": "repeat-averaged out-of-fold probabilities (mean over 5 repeated 5-fold CVs)",
+   "feature_leakage_audit": "no language-task variable, no label-derived variable; attractor indices recomputed from non-language observables only"
+  }
+ },
+ "conformal": {
+  "D_attractor_90": {
+   "coverage": 0.9094076655052264,
+   "pct_singleton": 0.9895470383275261,
+   "pct_empty": 0.010452961672473868,
+   "pct_both": 0.0,
+   "singleton_when_atyp": 0.9333333333333333,
+   "singleton_atyp_correct": 0.9333333333333333
+  },
+  "D_attractor_95": {
+   "coverage": 0.9581881533101045,
+   "pct_singleton": 0.26132404181184665,
+   "pct_empty": 0.0,
+   "pct_both": 0.7386759581881533,
+   "singleton_when_atyp": 0.9,
+   "singleton_atyp_correct": 0.9
+  },
+  "D0_lang_raw_90": {
+   "coverage": 0.9094076655052264,
+   "pct_singleton": 0.9163763066202091,
+   "pct_empty": 0.08362369337979095,
+   "pct_both": 0.0,
+   "singleton_when_atyp": 0.9333333333333333,
+   "singleton_atyp_correct": 0.9333333333333333
+  },
+  "D0_lang_raw_95": {
+   "coverage": 0.9581881533101045,
+   "pct_singleton": 0.9651567944250871,
+   "pct_empty": 0.03484320557491289,
+   "pct_both": 0.0,
+   "singleton_when_atyp": 0.9666666666666667,
+   "singleton_atyp_correct": 0.9666666666666667
+  },
+  "E_taskfree_90": {
+   "coverage": 0.9094076655052264,
+   "pct_singleton": 0.3170731707317073,
+   "pct_empty": 0.0,
+   "pct_both": 0.6829268292682927,
+   "singleton_when_atyp": 0.5666666666666667,
+   "singleton_atyp_correct": 0.5666666666666667
+  },
+  "E_taskfree_95": {
+   "coverage": 0.9581881533101045,
+   "pct_singleton": 0.17073170731707316,
+   "pct_empty": 0.0,
+   "pct_both": 0.8292682926829268,
+   "singleton_when_atyp": 0.5,
+   "singleton_atyp_correct": 0.5
+  }
+ },
+ "dca": {
+  "A_hand": {
+   "0.05": 0.06363469649734091,
+   "0.1": 0.046070460704607054,
+   "0.15": 0.017011682721869224,
+   "0.2": -0.013066202090592331,
+   "0.25": 0.0,
+   "0.3": 0.0,
+   "0.35": 0.0,
+   "0.4": 0.0,
+   "0.45": 0.0
+  },
+  "C_nl_tasks": {
+   "0.05": 0.07280396112231799,
+   "0.1": 0.05923344947735191,
+   "0.15": 0.04775568764091001,
+   "0.2": 0.040940766550522645,
+   "0.25": 0.03368176538908246,
+   "0.3": 0.03583872573419612,
+   "0.35": 0.039399624765478425,
+   "0.4": 0.041811846689895474,
+   "0.45": 0.03325942350332595
+  },
+  "D_attractor": {
+   "0.05": 0.09370988446726573,
+   "0.1": 0.08943089430894309,
+   "0.15": 0.08485345357655258,
+   "0.2": 0.08536585365853659,
+   "0.25": 0.08710801393728224,
+   "0.3": 0.08262817322050772,
+   "0.35": 0.08147949611364246,
+   "0.4": 0.08478513356562138,
+   "0.45": 0.08425720620842572
+  },
+  "treat_all": {
+   "0.05": 0.0573995965523565,
+   "0.1": 0.005032907471931858,
+   "0.15": -0.053494568559130984,
+   "0.2": -0.11933797909407667,
+   "0.25": -0.19396051103368175,
+   "0.3": -0.2792434046789447,
+   "0.35": -0.37764674350040206,
+   "0.4": -0.49245063879210227,
+   "0.45": -0.6281279695913842
+  },
+  "treat_none": {
+   "0.05": 0.0,
+   "0.1": 0.0,
+   "0.15": 0.0,
+   "0.2": 0.0,
+   "0.25": 0.0,
+   "0.3": 0.0,
+   "0.35": 0.0,
+   "0.4": 0.0,
+   "0.45": 0.0
+  },
+  "E_taskfree": {
+   "0.05": 0.07445442875481387,
+   "0.1": 0.05923344947735191,
+   "0.15": 0.04878048780487804,
+   "0.2": 0.039198606271777,
+   "0.25": 0.03948896631823461,
+   "0.3": 0.029865604778496764,
+   "0.35": 0.03564727954971857,
+   "0.4": 0.03948896631823461,
+   "0.45": 0.036743744060817235
+  }
+ },
+ "triage": {
+  "A_hand": [
+   {
+    "t": 0.1,
+    "refer_rate": 0.42160278745644597,
+    "sensitivity": 0.8,
+    "misses": 6,
+    "n_refer": 121
+   },
+   {
+    "t": 0.2,
+    "refer_rate": 0.1916376306620209,
+    "sensitivity": 0.26666666666666666,
+    "misses": 22,
+    "n_refer": 55
+   },
+   {
+    "t": 0.3,
+    "refer_rate": 0.0,
+    "sensitivity": 0.0,
+    "misses": 30,
+    "n_refer": 0
+   },
+   {
+    "t": 0.5,
+    "refer_rate": 0.0,
+    "sensitivity": 0.0,
+    "misses": 30,
+    "n_refer": 0
+   }
+  ],
+  "B_demo_struct": [
+   {
+    "t": 0.1,
+    "refer_rate": 0.3867595818815331,
+    "sensitivity": 0.7333333333333333,
+    "misses": 8,
+    "n_refer": 111
+   },
+   {
+    "t": 0.2,
+    "refer_rate": 0.0627177700348432,
+    "sensitivity": 0.2,
+    "misses": 24,
+    "n_refer": 18
+   },
+   {
+    "t": 0.3,
+    "refer_rate": 0.0313588850174216,
+    "sensitivity": 0.06666666666666667,
+    "misses": 28,
+    "n_refer": 9
+   },
+   {
+    "t": 0.5,
+    "refer_rate": 0.0,
+    "sensitivity": 0.0,
+    "misses": 30,
+    "n_refer": 0
+   }
+  ],
+  "C_nl_tasks": [
+   {
+    "t": 0.1,
+    "refer_rate": 0.2682926829268293,
+    "sensitivity": 0.7666666666666667,
+    "misses": 7,
+    "n_refer": 77
+   },
+   {
+    "t": 0.2,
+    "refer_rate": 0.13240418118466898,
+    "sensitivity": 0.5666666666666667,
+    "misses": 13,
+    "n_refer": 38
+   },
+   {
+    "t": 0.3,
+    "refer_rate": 0.09059233449477352,
+    "sensitivity": 0.5,
+    "misses": 15,
+    "n_refer": 26
+   },
+   {
+    "t": 0.5,
+    "refer_rate": 0.03832752613240418,
+    "sensitivity": 0.3,
+    "misses": 21,
+    "n_refer": 11
+   }
+  ],
+  "D_attractor": [
+   {
+    "t": 0.1,
+    "refer_rate": 0.17073170731707318,
+    "sensitivity": 0.9333333333333333,
+    "misses": 2,
+    "n_refer": 49
+   },
+   {
+    "t": 0.2,
+    "refer_rate": 0.1289198606271777,
+    "sensitivity": 0.9,
+    "misses": 3,
+    "n_refer": 37
+   },
+   {
+    "t": 0.3,
+    "refer_rate": 0.0975609756097561,
+    "sensitivity": 0.8333333333333334,
+    "misses": 5,
+    "n_refer": 28
+   },
+   {
+    "t": 0.5,
+    "refer_rate": 0.09059233449477352,
+    "sensitivity": 0.8333333333333334,
+    "misses": 5,
+    "n_refer": 26
+   }
+  ],
+  "E_taskfree": [
+   {
+    "t": 0.1,
+    "refer_rate": 0.2682926829268293,
+    "sensitivity": 0.7666666666666667,
+    "misses": 7,
+    "n_refer": 77
+   },
+   {
+    "t": 0.2,
+    "refer_rate": 0.13937282229965156,
+    "sensitivity": 0.5666666666666667,
+    "misses": 13,
+    "n_refer": 40
+   },
+   {
+    "t": 0.3,
+    "refer_rate": 0.10452961672473868,
+    "sensitivity": 0.5,
+    "misses": 15,
+    "n_refer": 30
+   },
+   {
+    "t": 0.5,
+    "refer_rate": 0.041811846689895474,
+    "sensitivity": 0.3,
+    "misses": 21,
+    "n_refer": 12
+   }
+  ]
+ },
+ "leakage_disclosure": {
+  "D_attractor": "indices g_hat/b_hat/certainty/p_low were computed using language-task observables; set D quantifies language-informed diagnostic value (compression/sanity reference), NOT task-free screening",
+  "D0_lang_raw": "raw language direction alone: the MMHC label is nearly deterministically defined by the 6 language tasks, so D0's AUC quantifies that circularity (~1.0 expected), not clinical screening value",
+  "E_taskfree": "attractor indices recomputed by marginalizing over language direction (weights use attention/numerical commitments only); set E is the honest task-free screen",
+  "population_fitting_note": "the M4 population model was fitted once on the full sample (label-free); per-fold refitting was not performed - optimistic bias possible but limited because fitting uses no labels and only population-level statistics"
+ },
+ "language_free_indices": {
+  "p_low_nl_ATYP": 0.419470974303916,
+  "p_low_nl_TYP": 0.2511396657666792,
+  "p_low_nl_diff": 0.16833130853723688,
+  "perm_p_pnl_ATYP_higher": 0.0001999600079984003,
+  "g_nl_ATYP": 0.3959339006905223,
+  "g_nl_TYP": 0.46528986890910706,
+  "certainty_nl_ATYP": 0.7914349335167364,
+  "certainty_nl_TYP": 0.8750928874689003,
+  "n": 247
+ },
+ "auc_paired_bootstrap_tests": {
+  "A_hand_vs_B_demo_struct": {
+   "auc_a": 0.6520103761348899,
+   "auc_b": 0.7753566796368353,
+   "diff": 0.12334630350194542,
+   "boot_p_two_sided": 0.008,
+   "role": "key_incremental"
+  },
+  "B_demo_struct_vs_C_nl_tasks": {
+   "auc_a": 0.7753566796368353,
+   "auc_b": 0.8626459143968872,
+   "diff": 0.0872892347600519,
+   "boot_p_two_sided": 0.058,
+   "role": "key_incremental"
+  },
+  "B_demo_struct_vs_E_taskfree": {
+   "auc_a": 0.7753566796368353,
+   "auc_b": 0.8444876783398184,
+   "diff": 0.06913099870298312,
+   "boot_p_two_sided": 0.127,
+   "role": "key_incremental"
+  },
+  "C_nl_tasks_vs_E_taskfree": {
+   "auc_a": 0.8626459143968872,
+   "auc_b": 0.8444876783398184,
+   "diff": -0.01815823605706879,
+   "boot_p_two_sided": 0.049,
+   "role": "key_incremental"
+  },
+  "A_hand_vs_C_nl_tasks": {
+   "auc_a": 0.6520103761348899,
+   "auc_b": 0.8626459143968872,
+   "diff": 0.21063553826199732,
+   "boot_p_two_sided": 0.001,
+   "role": "key_incremental"
+  },
+  "A_hand_vs_E_taskfree": {
+   "auc_a": 0.6520103761348899,
+   "auc_b": 0.8444876783398184,
+   "diff": 0.19247730220492854,
+   "boot_p_two_sided": 0.001,
+   "role": "key_incremental"
+  },
+  "A_hand_vs_D_attractor": {
+   "auc_a": 0.6520103761348899,
+   "auc_b": 0.9639429312581063,
+   "diff": 0.3119325551232164,
+   "boot_p_two_sided": 0.0,
+   "role": "reference"
+  },
+  "C_nl_tasks_vs_D_attractor": {
+   "auc_a": 0.8626459143968872,
+   "auc_b": 0.9639429312581063,
+   "diff": 0.10129701686121906,
+   "boot_p_two_sided": 0.001,
+   "role": "reference"
+  },
+  "E_taskfree_vs_D_attractor": {
+   "auc_a": 0.8444876783398184,
+   "auc_b": 0.9639429312581063,
+   "diff": 0.11945525291828785,
+   "boot_p_two_sided": 0.0,
+   "role": "reference"
+  },
+  "A_hand_vs_D0_lang_raw": {
+   "auc_a": 0.6520103761348899,
+   "auc_b": 0.9994811932555123,
+   "diff": 0.34747081712062244,
+   "boot_p_two_sided": 0.0,
+   "role": "reference"
+  },
+  "E_taskfree_vs_D0_lang_raw": {
+   "auc_a": 0.8444876783398184,
+   "auc_b": 0.9994811932555123,
+   "diff": 0.1549935149156939,
+   "boot_p_two_sided": 0.0,
+   "role": "reference"
+  }
+ }
+}

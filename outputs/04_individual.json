@@ -1,0 +1,243 @@
+{
+ "split_half_language_direction": {
+  "r": 0.9707049353432405,
+  "spearman_brown": 0.9851347281212054,
+  "n": 287
+ },
+ "consistency": {
+  "spearman_g": {
+   "rho": 0.28699402745300445,
+   "p": 4.553114390099844e-06,
+   "n": 247
+  },
+  "spearman_absd": {
+   "rho": 0.4955470339712752,
+   "p": 1.0354446090753493e-16
+  },
+  "spearman_EHI": {
+   "rho": 0.09467569952210805,
+   "p": 0.13787991455306356
+  },
+  "partial_r_g_given_absd": 0.1722063827191446,
+  "partial_r_EHI_given_absd": 0.10846210429457846,
+  "partial_rho_g_given_absd": 0.09877679883418727,
+  "partial_rho_EHI_given_absd": 0.08650614896376474,
+  "mean_consistency_TYP": 0.9734111543450066,
+  "mean_consistency_ATYP": 0.8277777777777777,
+  "consistency_ATYP_minus_TYP": -0.14563337656722886,
+  "perm_p_consistency_ATYP_lower": 0.0001999600079984003,
+  "mean_frac_leftward_ATYP": 0.1833333333333333,
+  "mean_frac_leftward_TYP": 0.9734111543450066,
+  "mean_plow_ATYP": 0.9622086162059621,
+  "mean_plow_TYP": 0.17219972606328007,
+  "mean_pleftward_ATYP": 0.12730825487005895,
+  "mean_pleftward_TYP": 0.9908389554559607,
+  "mean_certainty_ATYP": 0.873735900611839,
+  "mean_certainty_TYP": 0.9908389554559607,
+  "labels": {
+   "spearman_*": "simple Spearman rank correlation",
+   "partial_r_*": "Pearson partial correlation (OLS residuals)",
+   "partial_rho_*": "Spearman partial correlation (rank residuals)"
+  }
+ },
+ "cognitive_correlates": [
+  {
+   "cognitive": "Visuospatial PC1",
+   "predictor": "commit_general",
+   "beta": 0.4326198555376221,
+   "t": 1.3835268976118094,
+   "p": 0.1676053815113716,
+   "partial_eta_sq": 0.006968289678154062,
+   "n": 284,
+   "q": 0.2742633515640627
+  },
+  {
+   "cognitive": "Visuospatial PC1",
+   "predictor": "g_hat",
+   "beta": 1.270761628396826,
+   "t": 1.1599358503980757,
+   "p": 0.2472275355941531,
+   "partial_eta_sq": 0.015245291385521447,
+   "n": 244,
+   "q": 0.2966730427129837
+  },
+  {
+   "cognitive": "Visuospatial PC1",
+   "predictor": "lang_direction",
+   "beta": 0.8380290199374759,
+   "t": 2.0666768062147676,
+   "p": 0.03968383936853637,
+   "partial_eta_sq": 0.01520191457139191,
+   "n": 284,
+   "q": 0.10556834660244645
+  },
+  {
+   "cognitive": "Phonological PC2",
+   "predictor": "commit_general",
+   "beta": -0.24873897094389394,
+   "t": -1.2261923064179878,
+   "p": 0.22115653143530678,
+   "partial_eta_sq": 0.005403571780653646,
+   "n": 284,
+   "q": 0.28434411184539443
+  },
+  {
+   "cognitive": "Phonological PC2",
+   "predictor": "g_hat",
+   "beta": -1.076706407503145,
+   "t": -1.5099313860099384,
+   "p": 0.13237634415709354,
+   "partial_eta_sq": 0.01031083541246204,
+   "n": 244,
+   "q": 0.24046643100252627
+  },
+  {
+   "cognitive": "Phonological PC2",
+   "predictor": "lang_direction",
+   "beta": -0.47016923515602116,
+   "t": -1.78520476088259,
+   "p": 0.07531047724022177,
+   "partial_eta_sq": 0.011315962912294591,
+   "n": 284,
+   "q": 0.169448573790499
+  },
+  {
+   "cognitive": "Verbal memory PC3",
+   "predictor": "commit_general",
+   "beta": 0.29304969317212787,
+   "t": 1.2269537366311845,
+   "p": 0.22087064118465016,
+   "partial_eta_sq": 0.00543529543077131,
+   "n": 284,
+   "q": 0.28434411184539443
+  },
+  {
+   "cognitive": "Verbal memory PC3",
+   "predictor": "g_hat",
+   "beta": 1.6979246891557347,
+   "t": 2.054049136037431,
+   "p": 0.0410543570120625,
+   "partial_eta_sq": 0.01947470354147293,
+   "n": 244,
+   "q": 0.10556834660244645
+  },
+  {
+   "cognitive": "Verbal memory PC3",
+   "predictor": "lang_direction",
+   "beta": 0.4672860378658509,
+   "t": 1.5044508198357736,
+   "p": 0.13359246166807015,
+   "partial_eta_sq": 0.008105982287137645,
+   "n": 284,
+   "q": 0.24046643100252627
+  },
+  {
+   "cognitive": "Verbal PC4",
+   "predictor": "commit_general",
+   "beta": -0.2366642339415271,
+   "t": -1.2361025869184759,
+   "p": 0.21745638235668485,
+   "partial_eta_sq": 0.0054300774634756035,
+   "n": 284,
+   "q": 0.28434411184539443
+  },
+  {
+   "cognitive": "Verbal PC4",
+   "predictor": "g_hat",
+   "beta": -1.5895506749573283,
+   "t": -2.326943248698103,
+   "p": 0.020801281276893846,
+   "partial_eta_sq": 0.022567780691539537,
+   "n": 244,
+   "q": 0.0936057657460223
+  },
+  {
+   "cognitive": "Verbal PC4",
+   "predictor": "lang_direction",
+   "beta": -0.512409141722727,
+   "t": -2.0652096652515315,
+   "p": 0.03982345088867256,
+   "partial_eta_sq": 0.015006626090190957,
+   "n": 284,
+   "q": 0.10556834660244645
+  },
+  {
+   "cognitive": "Mental rotation",
+   "predictor": "commit_general",
+   "beta": -0.5882528713982041,
+   "t": -0.7909968797474554,
+   "p": 0.42960820890995155,
+   "partial_eta_sq": 0.002205992322181397,
+   "n": 287,
+   "q": 0.45487928002230166
+  },
+  {
+   "cognitive": "Mental rotation",
+   "predictor": "g_hat",
+   "beta": -2.4170005038676554,
+   "t": -0.926369862416038,
+   "p": 0.3551729177455356,
+   "partial_eta_sq": 0.006385129159099309,
+   "n": 247,
+   "q": 0.39956953246372756
+  },
+  {
+   "cognitive": "Mental rotation",
+   "predictor": "lang_direction",
+   "beta": 0.14588347751567893,
+   "t": 0.15069522373452401,
+   "p": 0.8803234951198875,
+   "partial_eta_sq": 8.023755596360069e-05,
+   "n": 287,
+   "q": 0.8803234951198875
+  },
+  {
+   "cognitive": "Raven IQ",
+   "predictor": "commit_general",
+   "beta": 4.4585526464919205,
+   "t": 2.4871990593403526,
+   "p": 0.013455683814493247,
+   "partial_eta_sq": 0.02154058948683578,
+   "n": 285,
+   "q": 0.08073410288695948
+  },
+  {
+   "cognitive": "Raven IQ",
+   "predictor": "g_hat",
+   "beta": 17.556665252141723,
+   "t": 2.8633200807004315,
+   "p": 0.004561508995724717,
+   "partial_eta_sq": 0.04566088814578923,
+   "n": 245,
+   "q": 0.043304236541729324
+  },
+  {
+   "cognitive": "Raven IQ",
+   "predictor": "lang_direction",
+   "beta": 6.612659392269229,
+   "t": 2.8419985757229687,
+   "p": 0.004811581837969925,
+   "partial_eta_sq": 0.027940504213287132,
+   "n": 285,
+   "q": 0.043304236541729324
+  }
+ ],
+ "handedness_vs_attractor": {
+  "r_EHI_g": 0.2390633134526644,
+  "p_EHI_g": 0.00014867946888647493,
+  "r_EHI_b": 0.2529777702570686,
+  "p_EHI_b": 5.787915330495386e-05,
+  "r_EHI_plow": -0.2328796475729491,
+  "p_EHI_plow": 0.0002222177986188277,
+  "r_EHI_certainty": 0.10045451967224982,
+  "p_EHI_certainty": 0.11531551083162919,
+  "r_squared_EHI_g": 0.057151267838966874,
+  "r_squared_EHI_b": 0.06399775224423818,
+  "r_squared_EHI_plow": 0.054232930253700976,
+  "r_squared_EHI_certainty": 0.010091110522582426,
+  "pct_shared_variance_EHI_g": 5.715126783896688,
+  "n": 247,
+  "note": "r is Pearson; r_squared is squared r (shared variance); EHI = handedness strength"
+ },
+ "n_saved": 287
+}
