@@ -47,8 +47,15 @@ LatAttr/
 │   ├── 11b_circuit_cv_and_m4_ext.py  # Stratified 5-fold circuit CV, M4-parsimonious (k=13), M4-skew (k=18)
 │   ├── 12_rigorous_cortex_audit.py   # M4 collinearity, paired M3/M4 CV, BWxIPW grid, ATYP heterogeneity, LOAO, PR-AUC
 │   └── 13_supplemental_robustness_checks.py  # LOTO sign agreement null, 2D Gaussian tail Delta U null, Spearman checks
-└── outputs/                          # Seeded JSON, CSV, and NPZ numerical results
-```
+├── outputs/                          # Seeded JSON, CSV, and NPZ numerical results
+└── figures/                          # Generated publication figures (PDF & PNG)
+    ├── fig1_factorization.{pdf,png}
+    ├── fig2_landscape.{pdf,png}
+    ├── fig3_modelcomparison.{pdf,png}
+    ├── fig4_individual.{pdf,png}
+    ├── fig5_clinical.{pdf,png}
+    └── fig6_schematic.{pdf,png}
+    ```
 
 ## Quick Reproduction
 
