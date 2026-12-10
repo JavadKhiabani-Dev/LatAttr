@@ -18,6 +18,21 @@ A5 = json.load(open(ROOT / "outputs" / "05_clinical.json"))
 arr = np.load(ROOT / "outputs" / "02_landscape_arrays.npz", allow_pickle=True)
 ind = np.load(ROOT / "outputs" / "03_individual_indices.npz", allow_pickle=True)
 oof = np.load(ROOT / "outputs" / "05_oof.npz", allow_pickle=True)
+U11a = json.load(open(ROOT / "outputs" / "11a_ipw_and_leakfree.json"))
+U11b = json.load(open(ROOT / "outputs" / "11b_circuit_cv_and_m4_ext.json"))
+oof_lf = np.load(ROOT / "outputs" / "11a_leakfree_oof.npz", allow_pickle=True)
+
+def roc_curve_np(y_true, y_score):
+    y_true = np.asarray(y_true, float)
+    y_score = np.asarray(y_score, float)
+    order = np.argsort(-y_score, kind="mergesort")
+    y_t = y_true[order]; s_t = y_score[order]
+    distinct = np.where(np.diff(s_t))[0]
+    thr_idx = np.r_[distinct, y_t.size - 1]
+    tps = np.cumsum(y_t)[thr_idx]
+    fps = np.cumsum(1.0 - y_t)[thr_idx]
+    tps = np.r_[0.0, tps]; fps = np.r_[0.0, fps]
+    return fps / max(fps[-1], 1e-12), tps / max(tps[-1], 1e-12)
 
 plt.rcParams.update({"font.size": 9, "axes.titlesize": 10, "axes.labelsize": 9,
                      "font.family": "DejaVu Sans", "axes.spines.top": False, "axes.spines.right": False})
@@ -138,15 +153,27 @@ mlabels = ["M1 mirror (k=%d)" % mc["k_free_parameters"]["M1"],
            "M4 two-factor (k=%d)" % mc["k_free_parameters"]["M4"]]
 ax = axes[0]
 best = [mc["best_fit_distance"][m] for m in models]
-oos_m = [mc["oos_holdout"][m]["test_mean_abs_z"] for m in models]
+cv5_mean = [U11b["cv5_summary"][m]["mean_abs_z_mean"] for m in models]
+cv5_sd = [U11b["cv5_summary"][m]["mean_abs_z_sd"] for m in models]
 xpos = np.arange(5)
-ax.bar(xpos - 0.19, best, 0.38, color=[C_A, "#A6403D", "#C98A5E", C_N, C_T], label="in-sample best fit")
-ax.bar(xpos + 0.19, oos_m, 0.38, color="gray", alpha=0.55, label="held-out test |z|")
-ax.axhline(2.0, ls="--", color="gray", lw=0.8)
-ax.set_xticks(xpos); ax.set_xticklabels([m.split()[0] + "\n" + m.split()[1] for m in mlabels], rotation=0, fontsize=8)
-ax.set_ylabel("ABC distance (RMS z) / test |z|")
-ax.set_title("(a) Fit vs complexity (k)")
-ax.legend(fontsize=6.5, frameon=False)
+b1 = ax.bar(xpos - 0.19, best, 0.36, color=[C_A, "#A6403D", "#C98A5E", C_N, C_T], label="In-sample fit (RMS z)")
+ax.set_ylabel("In-sample ABC distance (RMS z)", fontsize=8)
+ax.set_ylim(0, 3.35)
+ax2 = ax.twinx()
+ax2.spines["top"].set_visible(False)
+ax2.spines["right"].set_visible(True)
+b2 = ax2.bar(xpos + 0.19, cv5_mean, 0.36, yerr=cv5_sd, capsize=2.5,
+             color="#6E6E6E", alpha=0.60, ecolor="#333333", error_kw={"lw": 0.9},
+             label="5-fold CV held-out |z| (±SD)")
+ax2.set_ylabel("5-fold CV held-out mean |z|", color="#444444", fontsize=8)
+ax2.tick_params(axis="y", colors="#444444")
+ax2.set_ylim(0, 1.85)
+ax.axhline(2.0, ls="--", color="#AAAAAA", lw=0.8)
+ax.set_xticks(xpos)
+ax.set_xticklabels([m.split()[0] + "\n" + m.split()[1] + f"\n(k={mc['k_free_parameters'][m.split()[0]]})" for m in mlabels], rotation=0, fontsize=7)
+ax.set_title("(a) In-sample fit vs. 5-fold CV")
+h1, l1 = ax.get_legend_handles_labels(); h2, l2_ = ax2.get_legend_handles_labels()
+ax.legend(h1 + h2, l1 + l2_, fontsize=6.2, loc="upper right", frameon=False)
 ax = axes[1]
 STAT = A3["summary_stat_names"]
 key_stats = ["r_cA_cN", "r_d_cNL", "partial_r_d_cA_given_absd", "task_agreement_rightward"]
@@ -212,54 +239,60 @@ fig.tight_layout()
 save(fig, "fig4_individual")
 
 fig, axes = plt.subplots(1, 3, figsize=(10.5, 3.3))
-from sklearn.metrics import roc_curve
 yv = oof["y"]
-sets = [("A_hand", "A: handedness", "#999999"), ("B_demo_struct", "B: + demo/structural", "#C98A5E"),
-        ("E_taskfree", "E: task-free (non-language)", C_N)]
+oof_E_lf = np.nanmean(oof_lf["E_leakfree"], axis=0)
+sets = [
+    ("A_hand", "A: handedness", "#888888", "-", oof["A_hand"], A5["results"]["A_hand"]["auc"]),
+    ("B_demo_struct", "B: + demo/structural", "#D97B38", "-", oof["B_demo_struct"], A5["results"]["B_demo_struct"]["auc"]),
+    ("C_nl_tasks", "C: + non-lang. tasks", C_N, "-", oof["C_nl_tasks"], A5["results"]["C_nl_tasks"]["auc"]),
+    ("E_leakfree", "E: + lang.-free indices", C_T, "--", oof_E_lf, U11a["leakfree_screening"]["E_leakfree"]["auc"]),
+]
 ax = axes[0]
-for name, lbl, col in sets:
-    p = oof[name]
+for name, lbl, col, ls_, p, auc in sets:
     mm = np.isfinite(p)
-    fpr, tpr, _ = roc_curve(yv[mm], p[mm])
-    auc = A5["results"][name]["auc"]
-    ax.plot(fpr, tpr, color=col, lw=1.6, label="%s (AUC=%.2f)" % (lbl, auc))
+    fpr, tpr = roc_curve_np(yv[mm], p[mm])
+    ax.plot(fpr, tpr, color=col, ls=ls_, lw=1.7, label="%s (%.3f)" % (lbl, auc))
 ax.plot([0, 1], [0, 1], ls=":", color="gray", lw=0.8)
 ax.set_xlabel("False positive rate"); ax.set_ylabel("True positive rate")
-ax.legend(fontsize=7, loc="lower right", frameon=False)
-ax.set_title("(a) ROC: task-free detection\nof atypical organization")
+ax.legend(fontsize=6.5, loc="lower right", frameon=False)
+ax.set_title("(a) ROC: language-task-free\ndetection of atypical organization")
+
 ax = axes[1]
-pE = oof["E_taskfree"]
-mm = np.isfinite(pE)
-p_, y_ = pE[mm], yv[mm]
+pC = oof["C_nl_tasks"]
+mm = np.isfinite(pC)
+p_, y_ = pC[mm], yv[mm]
 n_bins = 5
 qs = np.quantile(p_, np.linspace(0, 1, n_bins + 1))
 qs[0] -= 1e-9
 bin_id = np.digitize(p_, qs[1:-1])
+bx, by, bci = [], [], []
 for b_ in range(n_bins):
     sel = bin_id == b_
     n_b = int(sel.sum())
     obs = float(np.mean(y_[sel]))
     pred = float(np.mean(p_[sel]))
     ci = 1.96 * np.sqrt(max(obs * (1 - obs), 1.0 / max(n_b, 1)) / max(n_b, 1))
-    ax.errorbar(pred, obs, yerr=ci, fmt="o", ms=6, color=C_N, capsize=3, lw=1.4)
-ax.plot([0, 1], [0, 1], ls=":", color="gray", lw=0.9, label="perfect calibration")
-rE = A5["results"]["E_taskfree"]
+    bx.append(pred); by.append(obs); bci.append(ci)
+ax.errorbar(bx, by, yerr=bci, fmt="o-", ms=5.5, color=C_N, capsize=3, lw=1.4, label="Set C (quintile bins)")
+ax.plot([0, 0.72], [0, 0.72], ls=":", color="gray", lw=0.9, label="perfect calibration")
+rC = A5["results"]["C_nl_tasks"]
 ax.set_xlabel("Mean predicted P(ATYP) (quintile bin)")
 ax.set_ylabel("Observed ATYP proportion")
 ax.set_xlim(-0.02, 0.72); ax.set_ylim(-0.05, 0.85)
-ax.legend(fontsize=7, loc="upper left", frameon=False)
-ax.set_title("(b) Calibration, task-free screen\n(slope %.2f, Brier %.3f)" % (rE["calibration_slope"], rE["brier"]))
+ax.legend(fontsize=6.8, loc="upper left", frameon=False)
+ax.set_title("(b) Calibration, screen C\n(slope %.2f, Brier %.3f)" % (rC["calibration_slope"], rC["brier"]))
+
 ax = axes[2]
-for name, lbl, col in sets:
-    p = oof[name]; mm = np.isfinite(p)
-    ts = np.linspace(0.02, 0.6, 40)
+ts = np.linspace(0.02, 0.60, 50)
+for name, lbl, col, ls_, p, _ in sets:
+    mm = np.isfinite(p)
     sens = [np.mean(p[mm][yv[mm] == 1] >= t) for t in ts]
     ref = [np.mean(p[mm] >= t) for t in ts]
-    ax.plot(ref, sens, color=col, lw=1.6, label=lbl.split(":")[0])
+    ax.plot(ref, sens, color=col, ls=ls_, lw=1.7, label=lbl.split(":")[0])
 ax.set_xlabel("Referral rate (fraction screened in)")
 ax.set_ylabel("Sensitivity (atypicals caught)")
 ax.legend(fontsize=7, loc="lower right", frameon=False)
-ax.set_title("(c) Triage operating curves\n(task-free screens)")
+ax.set_title("(c) Triage operating curves\n(language-task-free screens)")
 fig.tight_layout()
 save(fig, "fig5_clinical")
 

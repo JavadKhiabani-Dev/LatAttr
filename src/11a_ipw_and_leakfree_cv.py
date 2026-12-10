@@ -514,57 +514,57 @@ with open(ROOT / "outputs" / "11a_ipw_and_leakfree.json", "w") as fp:
     json.dump(out_json, fp, indent=2)
 np.savez(ROOT / "outputs" / "11a_leakfree_oof.npz", E_leakfree=oof_reps_E_lf, E_only=oof_reps_E_only)
 
-plt.rcParams.update({"font.size": 8.5, "axes.titlesize": 9, "axes.labelsize": 8.5, "legend.fontsize": 7.0})
-fig, axes = plt.subplots(1, 3, figsize=(10.5, 3.2), dpi=300)
-
-ax = axes[0]
-curves = [
-    ("A: Handedness", oof_A, "#7f7f7f", clin0["results"]["A_hand"]["auc"]),
-    ("B: + Demo/Struct", oof_B, "#1f77b4", clin0["results"]["B_demo_struct"]["auc"]),
-    ("C: + Non-lang tasks", oof_C, "#2ca02c", clin0["results"]["C_nl_tasks"]["auc"]),
-    ("E: + Lang-free attr. (LF)", oof_E_lf, "#9467bd", res_E_lf["auc"]),
-    ("E_only: 4 attr. indices", oof_E_only, "#ff7f0e", res_E_only["auc"]),
+# Synchronized with src/06_figures.py: plot A, B, C, E (leak-free) and Set C calibration
+plt.rcParams.update({"font.size": 9, "axes.titlesize": 10, "axes.labelsize": 9,
+                     "font.family": "DejaVu Sans", "axes.spines.top": False, "axes.spines.right": False})
+C_T, C_N = "#3B6FB6", "#4C9F70"
+fig, axes = plt.subplots(1, 3, figsize=(10.5, 3.3), dpi=300)
+sets = [
+    ("A: handedness", "#888888", "-", oof_A, clin0["results"]["A_hand"]["auc"]),
+    ("B: + demo/structural", "#D97B38", "-", oof_B, clin0["results"]["B_demo_struct"]["auc"]),
+    ("C: + non-lang. tasks", C_N, "-", oof_C, clin0["results"]["C_nl_tasks"]["auc"]),
+    ("E: + lang.-free indices", C_T, "--", oof_E_lf, res_E_lf["auc"]),
 ]
-for lab_c, pr, col, auc_v in curves:
+ax = axes[0]
+for lbl, col, ls_, pr, auc_v in sets:
     fpr, tpr = roc_curve_np(y, pr)
-    ax.plot(fpr, tpr, label=f"{lab_c} ({auc_v:.3f})", color=col, lw=1.6)
-ax.plot([0, 1], [0, 1], "k--", lw=0.8, alpha=0.5)
+    ax.plot(fpr, tpr, color=col, ls=ls_, lw=1.7, label=f"{lbl} ({auc_v:.3f})")
+ax.plot([0, 1], [0, 1], ls=":", color="gray", lw=0.8)
 ax.set_xlabel("False positive rate"); ax.set_ylabel("True positive rate")
 ax.set_title("(a) ROC: language-task-free\ndetection of atypical organization")
-ax.legend(loc="lower right", frameon=True, framealpha=0.85)
-ax.spines[["top", "right"]].set_visible(False)
+ax.legend(fontsize=6.5, loc="lower right", frameon=False)
 
 ax = axes[1]
 qs = np.quantile(oof_C, np.linspace(0, 1, 6))
-qs[0] -= 1e-6; qs[-1] += 1e-6
-mx, my, yerr = [], [], []
+qs[0] -= 1e-9
+bin_id = np.digitize(oof_C, qs[1:-1])
+bx, by, bci = [], [], []
 for b_i in range(5):
-    m_b = (oof_C > qs[b_i]) & (oof_C <= qs[b_i + 1])
-    nb = m_b.sum()
-    p_hat = y[m_b].mean()
-    mx.append(oof_C[m_b].mean()); my.append(p_hat)
-    yerr.append(1.96 * np.sqrt(max(p_hat * (1 - p_hat) / max(nb, 1), 1e-9)))
-ax.errorbar(mx, my, yerr=yerr, fmt="o-", color="#2ca02c", lw=1.5, capsize=3, label="Set C (primary)")
-ax.plot([0, 0.7], [0, 0.7], "k--", lw=0.8, alpha=0.6)
-ax.set_xlabel("Mean predicted probability"); ax.set_ylabel("Observed atypical proportion")
-ax.set_title("(b) Calibration: language-task-free\nscreen C (slope %.2f, Brier %.3f)" % (
+    sel = bin_id == b_i
+    nb = int(sel.sum())
+    obs = float(np.mean(y[sel]))
+    pred = float(np.mean(oof_C[sel]))
+    ci = 1.96 * np.sqrt(max(obs * (1 - obs), 1.0 / max(nb, 1)) / max(nb, 1))
+    bx.append(pred); by.append(obs); bci.append(ci)
+ax.errorbar(bx, by, yerr=bci, fmt="o-", ms=5.5, color=C_N, capsize=3, lw=1.4, label="Set C (quintile bins)")
+ax.plot([0, 0.72], [0, 0.72], ls=":", color="gray", lw=0.9, label="perfect calibration")
+ax.set_xlabel("Mean predicted P(ATYP) (quintile bin)")
+ax.set_ylabel("Observed ATYP proportion")
+ax.set_xlim(-0.02, 0.72); ax.set_ylim(-0.05, 0.85)
+ax.legend(fontsize=6.8, loc="upper left", frameon=False)
+ax.set_title("(b) Calibration, screen C\n(slope %.2f, Brier %.3f)" % (
     clin0["results"]["C_nl_tasks"]["calibration_slope"], clin0["results"]["C_nl_tasks"]["brier"]))
-ax.set_xlim(-0.02, 0.65); ax.set_ylim(-0.02, 0.70)
-ax.spines[["top", "right"]].set_visible(False)
 
 ax = axes[2]
-ts = np.linspace(0.02, 0.55, 60)
-for lab_c, pr, col in [("A: Handedness", oof_A, "#7f7f7f"),
-                       ("C: + Non-lang tasks", oof_C, "#2ca02c"),
-                       ("E: Leak-free attr.", oof_E_lf, "#9467bd"),
-                       ("E_only: 4 indices", oof_E_only, "#ff7f0e")]:
-    refs = [np.mean(pr >= t) * 100 for t in ts]
-    sens = [np.mean(pr[y == 1] >= t) * 100 for t in ts]
-    ax.plot(refs, sens, label=lab_c, color=col, lw=1.6)
-ax.set_xlabel("Cases referred (%)"); ax.set_ylabel("Atypical cases captured (%)")
+ts = np.linspace(0.02, 0.60, 50)
+for lbl, col, ls_, pr, _ in sets:
+    refs = [np.mean(pr >= t) for t in ts]
+    sens = [np.mean(pr[y == 1] >= t) for t in ts]
+    ax.plot(refs, sens, color=col, ls=ls_, lw=1.7, label=lbl.split(":")[0])
+ax.set_xlabel("Referral rate (fraction screened in)")
+ax.set_ylabel("Sensitivity (atypicals caught)")
 ax.set_title("(c) Triage operating curves\n(language-task-free screens)")
-ax.legend(loc="lower right", frameon=True, framealpha=0.85)
-ax.spines[["top", "right"]].set_visible(False)
+ax.legend(fontsize=7, loc="lower right", frameon=False)
 
 plt.tight_layout()
 fig.savefig(ROOT / "figures" / "fig5_clinical.pdf", bbox_inches="tight")
