@@ -1,3 +1,4 @@
+[[https://zenodo.org/badge/DOI/10.5281/zenodo.25066130.svg]](https://doi.org/10.5281/zenodo.25066130)
 # LatAttr: Population Geometry and Latent-Regime Modeling of Human Hemispheric Lateralization
 
 Reproducible analysis code, derived feature table, numerical outputs, and internal consistency checks accompanying the manuscript:
@@ -72,13 +73,13 @@ python3 run_all.py
 ```
 
 ## Citation
-
-```bibtex
 @misc{khiabani2026latattr,
   author       = {Khiabani, Javad},
   title        = {LatAttr: Population Geometry and Latent-Regime Modeling of Human Hemispheric Lateralization},
   year         = {2026},
+  publisher    = {Zenodo},
   version      = {v1.0.2},
+  doi          = {10.5281/zenodo.25066130},
+  url          = {https://doi.org/10.5281/zenodo.25066130},
   note         = {GitHub repository: \url{https://github.com/JavadKhiabani-Dev/LatAttr}}
 }
-```
