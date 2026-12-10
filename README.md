@@ -55,7 +55,7 @@ LatAttr/
     ├── fig4_individual.{pdf,png}
     ├── fig5_clinical.{pdf,png}
     └── fig6_schematic.{pdf,png}
-    ```
+```
 
 ## Quick Reproduction
 
