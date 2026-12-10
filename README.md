@@ -69,8 +69,12 @@ python3 run_all.py
 ```bibtex
 @misc{khiabani2026latattr,
   author       = {Khiabani, Javad},
-  title        = {LatAttr: Population Geometry and Latent-Regime Modeling of Human Hemispheric Lateralization},
+  title        = {{LatAttr}: Population Geometry and Latent-Regime Modeling of Human Hemispheric Lateralization},
   year         = {2026},
-  howpublished = {\url{https://github.com/JavadKhiabani-Dev/LatAttr}}
+  publisher    = {Zenodo},
+  version      = {v1.0.1},
+  doi          = {10.5281/zenodo.25031958},
+  url          = {https://doi.org/10.5281/zenodo.25031958},
+  note         = {GitHub repository: \url{https://github.com/JavadKhiabani-Dev/LatAttr}}
 }
 ```
