@@ -73,6 +73,8 @@ python3 run_all.py
 ```
 
 ## Citation
+
+```bibtex
 @misc{khiabani2026latattr,
   author       = {Khiabani, Javad},
   title        = {LatAttr: Population Geometry and Latent-Regime Modeling of Human Hemispheric Lateralization},
@@ -83,3 +85,4 @@ python3 run_all.py
   url          = {https://doi.org/10.5281/zenodo.25066130},
   note         = {GitHub repository: \url{https://github.com/JavadKhiabani-Dev/LatAttr}}
 }
+```
