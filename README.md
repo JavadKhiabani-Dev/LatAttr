@@ -1,4 +1,5 @@
-[[https://zenodo.org/badge/DOI/10.5281/zenodo.25066130.svg]](https://doi.org/10.5281/zenodo.25066130)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25066130.svg)](https://doi.org/10.5281/zenodo.25066130)
+
 # LatAttr: Population Geometry and Latent-Regime Modeling of Human Hemispheric Lateralization
 
 Reproducible analysis code, derived feature table, numerical outputs, and internal consistency checks accompanying the manuscript:
